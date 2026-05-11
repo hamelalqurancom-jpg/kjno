@@ -1,0 +1,492 @@
+/* ═══════════════════════════════════════════
+   HACKER-PRO PORTFOLIO — Custom Styles
+   ═══════════════════════════════════════════ */
+
+:root {
+    --deep: #050505;
+    --neon: #00ff95;
+    --purple: #7000ff;
+    --surface: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--neon) transparent;
+}
+
+::selection {
+    background: var(--neon);
+    color: var(--deep);
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--neon);
+    border-radius: 3px;
+}
+
+/* ── Loading Screen ── */
+#loader {
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#loader.done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#boot-text {
+    min-height: 120px;
+    white-space: pre-line;
+    text-align: left;
+    width: 320px;
+    line-height: 1.7;
+}
+
+/* ── Three.js Canvas ── */
+#three-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ── Grid Overlay ── */
+#grid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+/* ── Custom Cursor ── */
+#cursor-dot {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: var(--neon);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s var(--ease-spring), height 0.2s var(--ease-spring), background 0.3s;
+    mix-blend-mode: difference;
+}
+
+#cursor-ring {
+    position: fixed;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid var(--neon);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9997;
+    transform: translate(-50%, -50%);
+    transition: width 0.35s var(--ease-out-expo), height 0.35s var(--ease-out-expo),
+        border-color 0.3s, opacity 0.3s;
+    opacity: 0.5;
+}
+
+body.cursor-hover #cursor-dot {
+    width: 12px;
+    height: 12px;
+    background: var(--purple);
+}
+
+body.cursor-hover #cursor-ring {
+    width: 56px;
+    height: 56px;
+    border-color: var(--purple);
+    opacity: 0.8;
+}
+
+@media (pointer: coarse) {
+
+    #cursor-dot,
+    #cursor-ring {
+        display: none;
+    }
+}
+
+/* ── Navigation ── */
+#navbar {
+    backdrop-filter: blur(20px);
+    background: rgba(5, 5, 5, 0.7);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+#navbar.visible {
+    transform: translateY(0);
+}
+
+/* ── Glassmorphism Card ── */
+.glass-card {
+    background: var(--surface);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s var(--ease-out-expo);
+}
+
+.glass-card:hover {
+    border-color: rgba(0, 255, 149, 0.15);
+    box-shadow: 0 0 30px rgba(0, 255, 149, 0.03), inset 0 0 30px rgba(0, 255, 149, 0.02);
+    transform: translateY(-2px);
+}
+
+/* ── Gradient Text ── */
+.gradient-text {
+    background: linear-gradient(135deg, var(--neon), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+    background: var(--neon);
+    color: var(--deep);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease, transform 0.3s var(--ease-spring);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 25px rgba(0, 255, 149, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--neon);
+    border: 1px solid rgba(0, 255, 149, 0.3);
+    cursor: pointer;
+    transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease-spring);
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 255, 149, 0.05);
+    border-color: var(--neon);
+    transform: translateY(-1px);
+}
+
+/* ── Hero ── */
+#hero {
+    position: relative;
+    z-index: 2;
+}
+
+.typewriter-cursor {
+    color: var(--neon);
+    animation: blink 1s step-end infinite;
+    font-weight: 300;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.scroll-indicator {
+    animation: scrollBounce 2s ease-in-out infinite;
+}
+
+.scroll-dot {
+    animation: scrollDot 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+@keyframes scrollDot {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+/* ── Bento Grid ── */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.bento-item.bento-wide {
+    grid-column: span 2;
+}
+
+.bento-item.bento-tall {
+    grid-row: span 2;
+}
+
+@media (max-width: 768px) {
+
+    .bento-item.bento-wide,
+    .bento-item.bento-tall {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+}
+
+/* ── Skill Tags & Bars ── */
+.skill-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(0, 255, 149, 0.06);
+    color: var(--neon);
+    border: 1px solid rgba(0, 255, 149, 0.1);
+    transition: background 0.3s, transform 0.2s;
+}
+
+.skill-tag:hover {
+    background: rgba(0, 255, 149, 0.12);
+    transform: scale(1.05);
+}
+
+.skill-bar {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.skill-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--neon), var(--purple));
+    transition: width 1.2s var(--ease-out-expo);
+}
+
+.skill-fill.animate {
+    width: var(--fill);
+}
+
+/* ── Tech Tags (Projects) ── */
+.tech-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(112, 0, 255, 0.08);
+    color: rgba(200, 160, 255, 0.8);
+    border: 1px solid rgba(112, 0, 255, 0.15);
+}
+
+/* ── Project Cards ── */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neon), var(--purple));
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+.project-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(0, 255, 149, 0.08);
+    border: 1px solid rgba(0, 255, 149, 0.2);
+    border-radius: 4px;
+    width: fit-content;
+}
+
+/* ── Terminal ── */
+#terminal-body {
+    background: rgba(0, 0, 0, 0.4);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+#terminal-body .cmd-response {
+    color: rgba(255, 255, 255, 0.6);
+    padding-left: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+#terminal-body .cmd-line {
+    margin-bottom: 0.25rem;
+}
+
+#terminal-body .cmd-line .prompt-text {
+    color: var(--neon);
+}
+
+/* ── Section Reveal Animation ── */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+
+.reveal-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Sections Base ── */
+section {
+    position: relative;
+    z-index: 2;
+}
+
+/* ── Neon Pulse (status indicator) ── */
+.neon-pulse {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--neon);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 149, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(0, 255, 149, 0);
+    }
+}
+
+/* ── Contact Form Focus Glow ── */
+#contact-form input:focus,
+#contact-form textarea:focus {
+    box-shadow: 0 0 0 2px rgba(0, 255, 149, 0.1);
+}
+
+/* ── Language Toggle ── */
+.lang-toggle {
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+}
+.lang-toggle-track {
+    display: flex;
+    align-items: center;
+    width: 48px;
+    height: 26px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 13px;
+    padding: 2px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.lang-toggle:hover .lang-toggle-track {
+    border-color: var(--neon);
+    box-shadow: 0 0 12px rgba(0, 255, 149, 0.15);
+}
+.lang-toggle-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--neon);
+    color: var(--deep);
+    font-size: 0.55rem;
+    font-weight: 700;
+    transition: transform 0.35s var(--ease-spring), background 0.3s;
+    letter-spacing: 0.5px;
+}
+.lang-toggle.ar .lang-toggle-thumb {
+    transform: translateX(22px);
+    background: var(--purple);
+    color: #fff;
+}
+
+/* ── RTL Support ── */
+html[dir="rtl"] .ml-4 { margin-left: 0; margin-right: 1rem; }
+html[dir="rtl"] .ml-auto { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] #terminal-body .cmd-response { padding-left: 0; padding-right: 1rem; }
+html[dir="rtl"] .project-card::before { left: auto; right: 0; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+    #hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+    }
+
+    .bento-grid {
+        grid-template-columns: 1fr;
+    }
+}
